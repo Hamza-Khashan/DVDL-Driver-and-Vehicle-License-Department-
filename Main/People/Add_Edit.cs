@@ -49,5 +49,9 @@ namespace Main
         {
             _LoadData();
         }
+        public int SavedPersonID
+        {
+            get { return _Service != null && _Service.Person.PersonID > 0 ? _Service.Person.PersonID : -1; }
+        }
     }
 }

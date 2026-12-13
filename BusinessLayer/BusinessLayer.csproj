@@ -41,7 +41,10 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Session.cs" />
+    <Compile Include="UserServices.cs" />
     <Compile Include="CountryServices.cs" />
+    <Compile Include="PasswordHasher.cs" />
     <Compile Include="PersonServices.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

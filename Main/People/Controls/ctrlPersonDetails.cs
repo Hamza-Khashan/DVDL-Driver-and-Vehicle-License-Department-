@@ -19,11 +19,14 @@ namespace Main
             InitializeComponent();
         }
 
-        public void LoadPersonDetails(int personID)
+        public bool LoadPersonDetails(int personID)
         {
             PersonServices service = PersonServices.GetPersonByID(personID);
             if (service == null)
-                return;
+            {
+                Reset();
+                return false;
+            }               
 
             stPerson p = service.Person;
             lblPersonID.Text = p.PersonID.ToString();
@@ -36,6 +39,13 @@ namespace Main
             lblDOB.Text = p.DateOfBirth.ToString("dd/MM/yyyy");
             lblPhone.Text = p.Phone;
             lblCountry.Text = CountryServices.GetCountryName(p.CountryID);
+            return true;
+        }
+
+        public void Reset()
+        {
+            foreach (Label lbl in new[] { lblPersonID, lblName, lblNationalNO, lblGendor, lblEmail, lblAddress, lblDOB, lblPhone, lblCountry })
+                lbl.Text = "[???]";
         }
     }
 }

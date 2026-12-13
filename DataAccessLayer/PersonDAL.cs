@@ -12,7 +12,7 @@ namespace DataAccessLayer
             DataTable dt = new DataTable();
             const string query = @"SELECT p.PersonID, p.NationalNO, p.FirstName, p.SecondName, p.ThirdName, p.LastName,
                                           p.DateOfBirth, CASE WHEN p.Gendor = 0 THEN 'Male' ELSE 'Female' END AS Gendor,
-                                          p.Address, p.Phone, p.Email, c.CountryName AS Nationality, p.ImagePath
+                                          p.Address, p.Phone, p.Email, c.CountryName AS Nationality
                                    FROM People p
                                    LEFT JOIN Countries c ON p.NationalityCountryID = c.CountryID";
             try
@@ -49,13 +49,24 @@ namespace DataAccessLayer
 
         public static bool GetPersonByID(int personID, ref stPerson person)
         {
-            const string query = "SELECT * FROM People WHERE PersonID = @PersonID";
+            return _Find("PersonID", personID, ref person);
+        }
+
+        public static bool GetPersonByNationalNo(string nationalNo, ref stPerson person)
+        {
+            return _Find("NationalNO", nationalNo, ref person);
+        }
+
+        // 'column' is always a constant passed from this class, never user input.
+        private static bool _Find(string column, object value, ref stPerson person)
+        {
+            string query = "SELECT * FROM People WHERE " + column + " = @Value";
             try
             {
                 using (SqlConnection conn = new SqlConnection(clsDataAccessSettings.ConnectionString))
                 using (SqlCommand cmd = new SqlCommand(query, conn))
                 {
-                    cmd.Parameters.AddWithValue("@PersonID", personID);
+                    cmd.Parameters.AddWithValue("@Value", value);
                     conn.Open();
                     using (SqlDataReader r = cmd.ExecuteReader())
                     {
@@ -79,7 +90,7 @@ namespace DataAccessLayer
                     }
                 }
             }
-            catch (Exception ex) { clsDataAccessSettings.LogError("GetPersonByID", ex); }
+            catch (Exception ex) { clsDataAccessSettings.LogError("Find person by " + column, ex); }
             return false;
         }
 

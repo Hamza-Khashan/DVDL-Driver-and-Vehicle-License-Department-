@@ -301,7 +301,7 @@ CREATE TABLE [dbo].[Users](
 	[UserID] [int] IDENTITY(1,1) NOT NULL,
 	[PersonID] [int] NOT NULL,
 	[UserName] [nvarchar](20) NOT NULL,
-	[Password] [nvarchar](20) NOT NULL,
+	[Password] [nvarchar](255) NOT NULL,
 	[IsActive] [bit] NOT NULL,
  CONSTRAINT [PK_Users] PRIMARY KEY CLUSTERED 
 (
@@ -628,8 +628,8 @@ SET IDENTITY_INSERT [dbo].[TestTypes] OFF
 GO
 SET IDENTITY_INSERT [dbo].[Users] ON 
 
-INSERT [dbo].[Users] ([UserID], [PersonID], [UserName], [Password], [IsActive]) VALUES (1, 1, N'Msaqer77', N'1234', 1)
-INSERT [dbo].[Users] ([UserID], [PersonID], [UserName], [Password], [IsActive]) VALUES (15, 1025, N'user4', N'1234', 1)
+INSERT [dbo].[Users] ([UserID], [PersonID], [UserName], [Password], [IsActive]) VALUES (1, 1, N'Msaqer77', N'mXPqJfOfEs5UkLhpRmf9Dg==:9/WMh+snoLBkcm3xu8J7mmvmd8wbky2g0Sq8axwoXdI=', 1)
+INSERT [dbo].[Users] ([UserID], [PersonID], [UserName], [Password], [IsActive]) VALUES (15, 1025, N'user4', N'xBthQMqKp4n+0s8S6Iq8CQ==:No4/5J2zAqBH/oaI++AXPiENuSmcp73XRmuCmL+sBmI=', 1)
 SET IDENTITY_INSERT [dbo].[Users] OFF
 GO
 ALTER TABLE [dbo].[Applications] ADD  CONSTRAINT [DF_Applications_ApplicationStatus]  DEFAULT ((1)) FOR [ApplicationStatus]

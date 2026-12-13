@@ -154,7 +154,7 @@
             // 
             this.ShowDetailsToolStripMenu.Image = global::Main.Properties.Resources.PersonDetails_32;
             this.ShowDetailsToolStripMenu.Name = "ShowDetailsToolStripMenu";
-            this.ShowDetailsToolStripMenu.Size = new System.Drawing.Size(162, 22);
+            this.ShowDetailsToolStripMenu.Size = new System.Drawing.Size(180, 22);
             this.ShowDetailsToolStripMenu.Text = "Show Details";
             this.ShowDetailsToolStripMenu.Click += new System.EventHandler(this.ShowDetailsToolStripMenu_Click);
             // 
@@ -167,7 +167,7 @@
             // 
             this.addNewPersonToolStripMenuItem.Image = global::Main.Properties.Resources.Add_Person_40;
             this.addNewPersonToolStripMenuItem.Name = "addNewPersonToolStripMenuItem";
-            this.addNewPersonToolStripMenuItem.Size = new System.Drawing.Size(162, 22);
+            this.addNewPersonToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.addNewPersonToolStripMenuItem.Text = "Add New Person";
             this.addNewPersonToolStripMenuItem.Click += new System.EventHandler(this.addNewPersonToolStripMenuItem_Click);
             // 
@@ -175,7 +175,7 @@
             // 
             this.editToolStripMenuItem.Image = global::Main.Properties.Resources.edit_32;
             this.editToolStripMenuItem.Name = "editToolStripMenuItem";
-            this.editToolStripMenuItem.Size = new System.Drawing.Size(162, 22);
+            this.editToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.editToolStripMenuItem.Text = "Edit";
             this.editToolStripMenuItem.Click += new System.EventHandler(this.editToolStripMenuItem_Click);
             // 
@@ -183,7 +183,7 @@
             // 
             this.deleteToolStripMenuItem.Image = global::Main.Properties.Resources.Delete_32;
             this.deleteToolStripMenuItem.Name = "deleteToolStripMenuItem";
-            this.deleteToolStripMenuItem.Size = new System.Drawing.Size(162, 22);
+            this.deleteToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.deleteToolStripMenuItem.Text = "Delete";
             this.deleteToolStripMenuItem.Click += new System.EventHandler(this.deleteToolStripMenuItem_Click);
             // 
@@ -196,7 +196,7 @@
             // 
             this.sendEmailToolStripMenuItem.Image = global::Main.Properties.Resources.send_email_32;
             this.sendEmailToolStripMenuItem.Name = "sendEmailToolStripMenuItem";
-            this.sendEmailToolStripMenuItem.Size = new System.Drawing.Size(162, 22);
+            this.sendEmailToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.sendEmailToolStripMenuItem.Text = "Send Email";
             this.sendEmailToolStripMenuItem.Click += new System.EventHandler(this.sendEmailToolStripMenuItem_Click);
             // 
@@ -204,7 +204,7 @@
             // 
             this.phoneCallToolStripMenuItem.Image = global::Main.Properties.Resources.call_32;
             this.phoneCallToolStripMenuItem.Name = "phoneCallToolStripMenuItem";
-            this.phoneCallToolStripMenuItem.Size = new System.Drawing.Size(162, 22);
+            this.phoneCallToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.phoneCallToolStripMenuItem.Text = "Phone Call";
             this.phoneCallToolStripMenuItem.Click += new System.EventHandler(this.phoneCallToolStripMenuItem_Click);
             // 

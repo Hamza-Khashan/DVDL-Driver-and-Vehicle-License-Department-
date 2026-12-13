@@ -52,6 +52,11 @@ namespace BusinessLayer
             return PersonDAL.GetPersonByID(personID, ref person) ? new PersonServices(person) : null;
         }
 
+        public static PersonServices GetPersonByNationalNo(string nationalNo)
+        {
+            stPerson person = new stPerson();
+            return PersonDAL.GetPersonByNationalNo(nationalNo, ref person) ? new PersonServices(person) : null;
+        }
         public static bool IsNationalNoExist(string nationalNo, int personIDToExclude)
         {
             return PersonDAL.IsNationalNoExist(nationalNo, personIDToExclude);
