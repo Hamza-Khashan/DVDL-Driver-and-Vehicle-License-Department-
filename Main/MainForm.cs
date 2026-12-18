@@ -54,5 +54,24 @@ namespace Main
                 this.Close();
             }
         }
+        private void changePasswordToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int currentUserID = Session.CurrentUser.User.UserID;
+
+            using (Change_Password frm = new Change_Password(currentUserID))
+            {
+                frm.ShowDialog();
+            }
+        }
+
+        private void userDetailsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int currentUserID = Session.CurrentUser.User.UserID;
+
+            using (User_Details frm = new User_Details(currentUserID))
+            {
+                frm.ShowDialog();
+            }
+        }
     }
 }

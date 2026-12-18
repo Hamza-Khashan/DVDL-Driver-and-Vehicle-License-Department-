@@ -86,14 +86,30 @@ namespace BusinessLayer
             user = new UserServices(found);
             return enLoginResult.Success;
         }
+        public static bool IsPasswordCorrect(int userID, string password)
+        {
+            stUser user = new stUser();
+            bool userFound = UserDAL.GetUserByID(userID, ref user);
+
+            if (userFound == false)
+            {
+                return false;
+            }
+
+            return PasswordHasher.Verify(password, user.Password);
+        }
 
         public static bool ChangePassword(int userID, string oldPassword, string newPassword)
         {
-            stUser user = new stUser();
-            if (!UserDAL.GetUserByID(userID, ref user) || !PasswordHasher.Verify(oldPassword, user.Password))
-                return false;
+            bool oldPasswordIsCorrect = IsPasswordCorrect(userID, oldPassword);
 
-            return UserDAL.UpdatePassword(userID, PasswordHasher.Hash(newPassword));
+            if (oldPasswordIsCorrect == false)
+            {
+                return false;
+            }
+
+            string newPasswordHash = PasswordHasher.Hash(newPassword);
+            return UserDAL.UpdatePassword(userID, newPasswordHash);
         }
     }
 }
